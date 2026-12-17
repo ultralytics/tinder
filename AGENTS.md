@@ -28,7 +28,7 @@ After opening a PR:
 4. Never fight other commits: Ultralytics Actions pushes auto-format and header commits, and multiple users may work on the same PR. `git pull --rebase` before pushing; never reset or revert commits you did not author.
 5. After the PR merges, clean up: remove local worktrees and branches for it, then `git checkout main && git pull`.
 
-## Commands
+## Commands (Python 3.11+)
 
 ```bash
 pip3 install -U -r requirements.txt # opencv-python, matplotlib, numpy, requests, scikit-image, tqdm, robobrowser

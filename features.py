@@ -1,7 +1,7 @@
 # Ultralytics 🚀 AGPL-3.0 License - https://ultralytics.com/license
 
 import random
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from time import sleep
 
 import tinder_api as api
@@ -110,7 +110,7 @@ def convert_from_datetime(difference):
 def get_last_activity_date(now, ping_time):
     """Calculate the time difference between current time and last ping time, returning it in a human-readable format."""
     ping_time = ping_time[: len(ping_time) - 5]
-    datetime_ping = datetime.strptime(ping_time, "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc)
+    datetime_ping = datetime.strptime(ping_time, "%Y-%m-%dT%H:%M:%S").replace(tzinfo=UTC)
     difference = now - datetime_ping
     return convert_from_datetime(difference)
 
@@ -119,7 +119,7 @@ def how_long_has_it_been():
     """Calculate the time difference between the current time and each person's last activity date in a human-readable
     format.
     """
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     times = {}
     for person in match_info:
         name = match_info[person]["name"]
