@@ -36,7 +36,7 @@ There is no test suite and no CI beyond `.github/workflows/format.yml` (Ruff, do
 
 ## Architecture
 
-- `tinder_api.py` is the Facebook-token client: one thin `requests` wrapper per endpoint, nearly all built from `config.host` and returning parsed JSON. `tinder_api_sms.py` is the same surface, minus auth, fast-match and Giphy, for the SMS/AccountKit token flow, with the token read once into a module-level `headers` dict.
+- `tinder_api.py` is the Facebook-token client: one thin `requests` wrapper per supported endpoint, nearly all built from `config.host` and returning parsed JSON. `tinder_api_sms.py` is the same surface, minus auth, fast-match and Giphy, for the SMS/AccountKit token flow, with the token read once into a module-level `headers` dict.
 - `fb_auth_token.py` drives the Facebook OAuth dialog with `robobrowser` to obtain an access token; `phone_auth_token.py` does the AccountKit SMS code request/confirm exchange. Both are token-acquisition helpers only.
 - `features.py` builds derived views over the raw API (match dictionaries, sorting by age or message count).
 - `test.py` is an ad-hoc image experiment over downloaded match photos; `tinder_api.ipynb` is a scratch notebook of the same calls.
